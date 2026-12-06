@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Meccanoid v2 sentry behavior (Mac, 2026-10-30, Stacey t183u).
+"""Meccanoid v2 sentry behavior (Mac, 2026-10-30, Stacey ).
 Idles until motion-safety reports state=ACTIVE and mode=sentry. Then, about once a second, pulls one frame from the
 Pi's cam_server, runs the existing v1 face pipeline on this Mac (/people/identify, faces.py; embeddings never leave
 the Mac), greets known people by name through the Pi 5 voice satellite (HA tts.speak, Kokoro af_heart), and sends
 an HA notification (text only, no image) for an unknown face. Frames stay in memory only. Never moves the wheels;
 sentry mode in motion-safety refuses drive commands anyway. Stops on STOP/ESTOP, heartbeat trip, cap or mode change.
-2026-10-30 sentry2 (Stacey t186u): reacts to EVERY face (known: greet by name + wave; unknown: generic greeting +
+2026-10-30 sentry2 (Stacey ): reacts to EVERY face (known: greet by name + wave; unknown: generic greeting +
 lift arms + text-only alert), 30 s cooldown per person / for unknowns; a random joke (jokes.py) every 60 s;
 arm gestures via motion-safety /arm (gestures.py), which refuses them if servos are unpowered."""
 import hashlib, json, os, sys, time, random, logging, threading, uuid, httpx
@@ -74,7 +74,7 @@ ROAST_OPEN = ["Roast mode is on. Step up and get destroyed.", "Alright, roast mo
 ROAST_IDLE = ["Nobody? Cowards. Step in front of the camera.", "I can't roast what I can't see. Get over here.", "Come on, I didn't charge my battery for nothing."]
 
 def roast_session():
-    """2026-10-30 (Stacey t190u, tuned t193u): adult roast mode. Streaks: once a face is picked, at least ROAST_STREAK roasts
+    """2026-10-30 (Stacey tuned ): adult roast mode. Streaks: once a face is picked, at least ROAST_STREAK roasts
     in a row on that person (no per-person cooldown inside a streak) before switching; if they leave the frame for
     ROAST_LOST_S it moves on. ~ROAST_GAP s between roasts. Wheels stay locked (motion-safety refuses drive outside explore).
     Dashboard knobs are read once here and kept until roast mode ends."""
@@ -112,7 +112,7 @@ def roast_session():
             if DIRECTED and not voice_idle():
                 time.sleep(max(0.0, PERIOD - (time.time() - t0)))
                 continue
-            text, src = roast.roast_for(None if target == "?" else target, say_name=(streak == 0 and name_first))  # t196u: name on first roast of a streak only
+            text, src = roast.roast_for(None if target == "?" else target, say_name=(streak == 0 and name_first))  # name on first roast of a streak only
             s = st()
             if not (s and s.get("mode") == "roast" and s.get("state") == "ACTIVE"): continue
             move = moves[k % len(moves)] if gestures_on else None
@@ -408,7 +408,7 @@ def _patrol_frame():
     except Exception:
         return None
 
-QUIPS_ON = E.get("EXPLORE_QUIPS", "1") == "1"                  # t481u vision quips; EXPLORE_QUIPS=0 in sentry.env turns them off
+QUIPS_ON = E.get("EXPLORE_QUIPS", "1") == "1"                  # vision quips; EXPLORE_QUIPS=0 in sentry.env turns them off
 QUIP_MIN_S, QUIP_MAX_S = float(E.get("EXPLORE_QUIP_MIN_S", "25")), float(E.get("EXPLORE_QUIP_MAX_S", "40"))
 QUIP_TIMEOUT = float(E.get("EXPLORE_QUIP_TIMEOUT_S", "8"))
 def player_busy():
@@ -437,8 +437,8 @@ def explore_quip(profanity, recent=()):
     finally: del jpg
 
 def explore_jokes():
-    """t236u: optional jokes while exploring (speech only; driving stays with the Pi explorer + motion-safety). Off by default.
-    t481u: plus a sarcastic line about what the head cam sees every 25-40 s (EXPLORE_QUIPS, on by default).
+    """optional jokes while exploring (speech only; driving stays with the Pi explorer + motion-safety). Off by default.
+    plus a sarcastic line about what the head cam sees every 25-40 s (EXPLORE_QUIPS, on by default).
     Joke knobs are read once when explore mode starts, not on each short drive cycle."""
     cfg = SET.all_settings()
     every, jokes_on, voice = cfg["explore_joke_every_s"], cfg["explore_jokes"], cfg["voice"]

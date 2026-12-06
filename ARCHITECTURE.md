@@ -4,7 +4,7 @@ This file describes the Meccanoid system **as it is built today**. It is the sha
 
 **How design changes are made:** ChatGPT owns proposed design changes. Those changes come in as pull requests that edit this file and add a decision record under `docs/decisions/`. A design is not agreed until that pull request is reviewed and merged. Codex does not invent architecture here; it implements scoped tickets against the accepted text.
 
-Hank (Grokbot) is the lead and gatekeeper: he reviews work against this document, gates merges and deploys, and keeps status. Stacey approves architecture tradeoffs, safety-critical or motion-affecting changes, and every physical motion test. See [AGENTS.md](AGENTS.md) and [ADR 0001](docs/decisions/0001-repo-as-integration-point.md).
+The Grok Bot assistant is the lead and gatekeeper: he reviews work against this document, gates merges and deploys, and keeps status. Stacey approves architecture tradeoffs, safety-critical or motion-affecting changes, and every physical motion test. See [AGENTS.md](AGENTS.md) and [ADR 0001](docs/decisions/0001-repo-as-integration-point.md).
 
 ## Engineering priorities
 
@@ -126,7 +126,7 @@ flowchart LR
 
 **Settings.** Home Assistant sliders are test knobs. Explorer reads `GET http://<mac-ip>:8775/settings` once at the start of each Explore cycle. Other modes read once when they start. A failed read uses defaults. STOP and the heartbeat do not fetch settings.
 
-**Deploys.** Only Hank runs deploy, test, and status. From my-windows-pc: `scripts\win\deploy.ps1 --dry-run`, then the real deploy; then `scripts\win\test.ps1` and `scripts\win\status.ps1`. The Mac equivalents are `scripts/mac/deploy.sh`, `test.sh`, and `status.sh`. Deploy copies LF bytes from `git show` of `main`, writes timestamped backups, and restarts only the affected services. See [deploy-a-change.md](docs/howto/deploy-a-change.md).
+**Deploys.** Only the Grok Bot assistant runs deploy, test, and status. From my-windows-pc: `scripts\win\deploy.ps1 --dry-run`, then the real deploy; then `scripts\win\test.ps1` and `scripts\win\status.ps1`. The Mac equivalents are `scripts/mac/deploy.sh`, `test.sh`, and `status.sh`. Deploy copies LF bytes from `git show` of `main`, writes timestamped backups, and restarts only the affected services. See [deploy-a-change.md](docs/howto/deploy-a-change.md).
 
 ## Safety authority
 
@@ -170,11 +170,11 @@ Permanent regression tests now cover logical stop finalization under the injecte
 - Secrets, tokens, and the Wi-Fi password live only in mode-600 env files on the devices. They are never committed, printed, or given to outside tools.
 - Codex may use existing access for read-only Mac and Pi diagnostics as specified in [AGENTS.md](AGENTS.md#read-only-diagnostics). Credentials stay on the devices. Home Assistant access and production changes are outside that authorization.
 - Face data and camera frames that may show people stay on the Mac. Do not send them to the cloud.
-- Deploys go only through Hank's deploy, test, and status scripts, run by Hank.
+- Deploys go only through the Grok Bot assistant's deploy, test, and status scripts, run by the Grok Bot assistant.
 
 ## Safety-critical areas
 
-Copied from [AGENTS.md](AGENTS.md). Changes that touch any of these need Stacey's explicit per-change approval before merging or deploying, even if the patch is small. Grokbot's standing merge/deploy rule does not cover them.
+Copied from [AGENTS.md](AGENTS.md). Changes that touch any of these need Stacey's explicit per-change approval before merging or deploying, even if the patch is small. The Grok Bot assistant's standing merge/deploy rule does not cover them.
 
 - STOP / ESTOP
 - Heartbeat
@@ -197,7 +197,7 @@ Physical motion tests also need Stacey's explicit OK first, per test or bounded 
 
 **Stage A implemented for offline replay.** It wraps Phase 1 policy in bounded event ingestion, uses provisional mode sessions and per-run person tokens, and emits hypothetical speech decisions from prepared fixtures. [Stage A replay and fixture guide](docs/howto/social-core-stage-a.md)
 
-**Stage B design accepted 2026-11-23.** The future, separately approved trial would observe a limited set of real events in a manually started Mac process. The following runtime limits and interfaces describe that trial. [ADR 0002](docs/decisions/0002-social-core-shadow-mode.md) · [Hank review and R1–R10 resolutions](docs/decisions/0002-social-core-shadow-mode-hank-review.md)
+**Stage B design accepted 2026-11-23.** The future, separately approved trial would observe a limited set of real events in a manually started Mac process. The following runtime limits and interfaces describe that trial. [ADR 0002](docs/decisions/0002-social-core-shadow-mode.md) · [Grok Bot review and R1–R10 resolutions](docs/decisions/0002-social-core-shadow-mode-review.md)
 
 - **Inputs (Stage B):** only the existing Pi `GET /state` (polled at 1 Hz, 1.0 s timeout, backoff to 5.0 s after 3 failures) and the Mac-local `sentry.log` and `brain_v2.log`. **No change to motion-safety or `/state`**. Amendment 2026-11-24 (Sentry trial): read-only `GET /api/states` of exactly `media_player.barnett_pi5_voice_media_player` and `assist_satellite.barnett_pi5_voice_assist_satellite` (≤ 1/s each), and an opt-in Sentry `seen` log line (`SENTRY_SHADOW_LOG=1`, default off). No other producer is modified.
 - **Producers in scope:** Sentry greetings and jokes, roasts, Explore jokes and vision quips, Explore talk (`pi/explore_talk.py`), flight watch (`pi/flight_watch.py`), and Assist. Explore talk and flight watch are unobserved in Stage B; Assist is visible only as processed turns; speaker playback and Assist listening are `unknown`.
@@ -235,7 +235,7 @@ The rollout records establish deployment, service checks, and the state left aft
 
 ## December 2 deployment record
 
-Stacey approved #88 at `58c48eb`, #93 at `b2873af`, and #92 at `ac37f5e` on December 2, 2026. Squash merges: #88 `2084ce5`, #93 `a12ef59`, #92 `80f22ec`. Hank deployed `80f22ec` from my-windows-pc at 10:20 AM CT with the explicit range `8e399a9 80f22ec`. That range kept the Home Assistant step off. The HA config marker remains at `6df43fa`.
+Stacey approved #88 at `58c48eb`, #93 at `b2873af`, and #92 at `ac37f5e` on December 2, 2026. Squash merges: #88 `2084ce5`, #93 `a12ef59`, #92 `80f22ec`. The Grok Bot assistant deployed `80f22ec` from my-windows-pc at 10:20 AM CT with the explicit range `8e399a9 80f22ec`. That range kept the Home Assistant step off. The HA config marker remains at `6df43fa`.
 
 | Host | Files | Restarted | Health |
 |---|---|---|---|

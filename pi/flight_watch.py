@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Meccanoid flight watch (t348u, 2026-11-11). Speech only: no wheels, no arms, no motion-safety calls.
+"""Meccanoid flight watch (2026-11-11). Speech only: no wheels, no arms, no motion-safety calls.
 
 Off by default. Every POLL_S (5 s) it reads one HA helper, input_boolean.meccanoid_flight_watch.
 When that turns on, it reads the Settings: Flights sliders (max distance in nm, max altitude in ft)

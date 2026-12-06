@@ -1,4 +1,4 @@
-"""Robot mic / Robot speaker selector for the LVA voice satellite (t338u).
+"""Robot mic / Robot speaker selector for the LVA voice satellite.
 
 Listens to Home Assistant over the websocket (event-driven, no HA polling) for
 input_select.meccanoid_robot_mic (Jabra | Webcam) and

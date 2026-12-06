@@ -1,7 +1,7 @@
-# Hank review: ADR 0002 Social Core read-only shadow
+# the Grok Bot assistant review: ADR 0002 Social Core read-only shadow
 
 - **Date:** 2026-11-23 (America/Chicago)
-- **Reviewer:** Hank (Grokbot), lead/gatekeeper per ADR 0001
+- **Reviewer:** The Grok Bot assistant, lead/gatekeeper per ADR 0001
 - **Reviewed:** PR #61 (`design/social-core-shadow-phase2`) against `main` at `8cb2520` (Phase 1, PR #58, merged)
 - **Scope:** design review only. No runtime code, deploy, restart, or merge.
 - **Status:** All findings R1–R10 resolved in the revised [ADR 0002](0002-social-core-shadow-mode.md) and `ARCHITECTURE.md`, using Stacey's decisions of 2026-11-23. ChatGPT's independent review confirmed this at `4fd8026`; Stacey accepted ADR 0002 on 2026-11-23 with two clarifications (tail interval is a target, not a latency bound; stale observations never trigger; overflow/lost mode observations invalidate simulated state), now in the ADR.
@@ -79,7 +79,7 @@ Other facts the design depends on:
 - `GET /state` polling pattern and `active()` from `mac/sentry.py` for mode/STOP observation; no new Pi endpoint.
 - `hb_sender.py`'s `boot` + `seq` pattern for `producer_session` + `seq` provenance and replay rejection.
 - `pi/explore_talk.py` `Talker(speak=..., busy=...)` and Phase 1's `Speaker` protocol are the right seams for the later live gate (Stage C): a Social Core speaker adapter can wrap the same `tts.speak` call and player state.
-- Existing logs (`sentry.log`, and copies of `explorer.log` pulled manually by Hank) as **offline Stage A fixtures**, scrubbed of names, instead of building live adapters first.
+- Existing logs (`sentry.log`, and copies of `explorer.log` pulled manually by the Grok Bot assistant) as **offline Stage A fixtures**, scrubbed of names, instead of building live adapters first.
 - The 2 s heartbeat skew bound as the documented cross-host clock assumption.
 
 ### Recommended changes (priority order)

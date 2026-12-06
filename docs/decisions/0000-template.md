@@ -2,7 +2,7 @@
 
 - **Date:** YYYY-MM-DD (America/Chicago)
 - **Status:** Proposed
-- **Deciders:** Stacey, with Hank reviewing
+- **Deciders:** Stacey, with the Grok Bot assistant reviewing
 
 ## Context
 
@@ -14,7 +14,7 @@ What we are choosing to do, in plain language.
 
 ## Consequences
 
-What becomes easier, what becomes harder, and what rules this creates for ChatGPT, Codex, Hank, and Stacey.
+What becomes easier, what becomes harder, and what rules this creates for ChatGPT, Codex, the Grok Bot assistant, and Stacey.
 
 ## Alternatives considered
 

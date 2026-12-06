@@ -1,4 +1,4 @@
-"""Meccanoid v2 arm gestures (Mac, 2026-10-30, Stacey t186u).
+"""Meccanoid v2 arm gestures (Mac, 2026-10-30, Stacey ).
 Sends small keyframe sequences to motion-safety POST /arm (token-auth'd). motion-safety enforces everything:
 arms move only while ACTIVE with a fresh heartbeat, joints are clamped to limits.py, moves ease at ARM_STEP/ARM_HZ,
 STOP/heartbeat trip cancels mid-move. If the servos are unpowered/missing, /arm answers 409 and we just report it.

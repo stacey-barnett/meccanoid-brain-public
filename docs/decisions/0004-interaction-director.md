@@ -1,7 +1,7 @@
 # ADR 0004 — Live Interaction Director
 
 - **Status** — Accepted (2026-11-24, Stacey; PR #75 merged as `b7863a8`)
-- **Deciders** — Stacey, with Hank reviewing
+- **Deciders** — Stacey, with the Grok Bot assistant reviewing
 
 The Interaction Director owns admission of unsolicited Sentry greetings, jokes, Roast lines, vision quips, and Pi Explore commentary. The Mac Brain's existing HTTP service hosts one arbiter. Sentry submits over loopback and Explore submits from its existing arm worker. The endpoint uses a dedicated shared speech credential. Only Explore commentary is accepted from the LAN. Home Assistant Assist continues to produce its own replies.
 

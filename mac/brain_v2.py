@@ -130,9 +130,9 @@ def t_come(**_): return _voice_move("forward", "Coming.")
 def t_spin(**_): return _voice_move("spin", "Spinning.")
 def t_go_back(**_): return _voice_move("back", "Backing up.")
 def t_start_sentry(minutes=10, source="voice"): return _mode("sentry", minutes, 60, source)
-def t_start_roast(minutes=10, source="voice"): return _mode("roast", minutes, 30, source)  # t190u: cap 30 min
+def t_start_roast(minutes=10, source="voice"): return _mode("roast", minutes, 30, source)  # cap 30 min
 def t_roast(name="", **_):
-    """One-shot roast, no mode needed (t190u). 'roast me' -> whoever the camera sees; 'roast jordan' -> by name."""
+    """One-shot roast, no mode needed. 'roast me' -> whoever the camera sees; 'roast jordan' -> by name."""
     import roast
     who = name.capitalize() if name and name.lower() not in ("me", "us", "him", "her", "them", "everyone", "everybody") else None
     if not who:
@@ -146,7 +146,7 @@ def t_stop(**_):
     return ("Stopped." if r.get("ok") else "I couldn't reach the safety system. Use the stop button."), r
 def t_gesture(name="wave", **_):
     if name not in ("wave", "dab", "hit", "hands"): return "I don't know that move.", {}
-    import gestures  # 2026-10-30 sentry2 (t186u): real arm moves via motion-safety /arm
+    import gestures  # 2026-10-30 sentry2: real arm moves via motion-safety /arm
     if DRY: return f"Dry run: I would {name}.", {"ok": True, "dry": True}
     ok, why = gestures.run(SAFETY, SAFETY_TOKEN, name)
     if ok: return {"wave": "Hello!", "dab": "Dab!", "hit": "Hi-yah!", "hands": "Hands up!"}[name], {"ok": True}
@@ -180,7 +180,7 @@ def t_what_do_you_see(**_):
         r = cli.post(V1 + "/vision/describe?speak=0", content=_snap(), timeout=20.0).json(); return r.get("text", "Nothing much."), {"ms": r.get("ms")}
     except Exception as e: return "My eyes aren't working right now.", {"error": type(e).__name__}
 def t_learn_face(name="", **_):
-    """2026-10-30 (Stacey t184u): 'learn my face, I'm Alex'. Grabs several frames from the Pi camera, enrolls them
+    """2026-10-30 (Stacey ): 'learn my face, I'm Alex'. Grabs several frames from the Pi camera, enrolls them
     with the v1 face DB on this Mac (/people/enroll), then checks recognition. Frames are only held in memory."""
     import base64
     if not name: return "Tell me your name too. Say: learn my face, I'm, and then your name.", {"ok": False}
@@ -222,7 +222,7 @@ ROUTES = [
     (r"\bcome here\b", "come"),
     (r"\bspin\b", "spin"),
     (r"\bgo back\b|\bback up\b", "go_back"),
-    (r"\bexplor", "start_explore"), (r"\bsentr|\bcentur|\bsentin|guard (the )?(room|house)", "start_sentry"), (r"\broast(ing)? mode|start (the |a )?roast|roast (session|battle)|\broast\w* for \d+ min", "start_roast"), (r"\broast\b", "roast"),  # t188u: Whisper hears "sentry" as "century"
+    (r"\bexplor", "start_explore"), (r"\bsentr|\bcentur|\bsentin|guard (the )?(room|house)", "start_sentry"), (r"\broast(ing)? mode|start (the |a )?roast|roast (session|battle)|\broast\w* for \d+ min", "start_roast"), (r"\broast\b", "roast"),  # Whisper hears "sentry" as "century"
     (r"\b(wave|dab)\b", "gesture"),
     (r"\b(learn|remember|memori[sz]e) (my|this|your|the) face|\benroll\b", "learn_face"),
     (r"who('?s| is) (here|there)|who do you see|who am i|recogni[sz]e me", "whos_here"),
@@ -277,7 +277,7 @@ def llm_chunks(msgs, model):
             if obj.get("done"): break
 def llm(msgs, model):
     return clean("".join(llm_chunks(msgs, model)))
-# Clean Pi shutdown with spoken confirmation (Oct 30, Stacey t162u). Request, then "yes" within SHUT_WIN s in the same conversation.
+# Clean Pi shutdown with spoken confirmation (Oct 30, Stacey ). Request, then "yes" within SHUT_WIN s in the same conversation.
 SHUT_ASK = re.compile(r"^\W*(please\s+)?(shut ?down|shut it down|power (off|down))\b|\b(shut ?down|power off|power down|turn off)\b.*\b(robot|meccanoid|pi|yourself|computer)\b|\bshut (yourself|the robot|it) down\b")  # Oct 30 fix: any utterance starting with "shut down" (Whisper heard "shut down" / "shut down the roll out")
 SHUT_YES = re.compile(r"^\W*(yes|yeah|yep|confirm|confirmed|do it)\b")
 SHUT_YES_EXPLICIT = re.compile(r"\b(yes|confirm)\b.*\bshut ?down\b|\bconfirm shutdown\b")  # accepted from a new conversation too, within SHUT_WIN of any request
@@ -291,7 +291,7 @@ def shutdown_flow(text, cid):
         st, r = safety("/shutdown", {})
         if r.get("ok"): return ("Okay. Stopping the motors and shutting down. Goodbye." if not r.get("dry") else "Dry run: motors stopped, and I would shut down now."), {"route": "tool", "tool": "shutdown", "result": r}
         return "I couldn't reach the safety system, so I didn't shut down.", {"route": "tool", "tool": "shutdown", "result": r}
-    if SHUT_ASK.search(t):  # 2026-10-30 Stacey t178u: no confirmation, shut down immediately
+    if SHUT_ASK.search(t):  # 2026-10-30 Stacey no confirmation, shut down immediately
         st, r = safety("/shutdown", {})
         if r.get("ok"): return ("Okay. Stopping the motors and shutting down. Goodbye." if not r.get("dry") else "Dry run: motors stopped, and I would shut down now."), {"route": "tool", "tool": "shutdown", "result": r}
         return "I couldn't reach the safety system, so I didn't shut down.", {"route": "tool", "tool": "shutdown", "result": r}

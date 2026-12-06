@@ -2,7 +2,7 @@
 
 > **Final (2026-11-24):** the Sentry-focused revision below is the plan. Changes 1–3 are authorized and recorded in the [ADR 0002 amendment](../decisions/0002-social-core-shadow-mode.md#amendment-2026-11-24-sentry-focused-stage-b-trial-authorized-by-stacey-2026-11-24-1022-am-ct). The final Sentry line is `seen <name|unknown> faces=<n> cos_sim=<x|None> obs_age_max_s=<y>`, which supersedes the `score=`/`obs_age_s=` draft below. Change 3 was verified 2026-11-23: the media player stays idle during Assist replies.
 
-- **Date:** 2026-11-23 (America/Chicago). **Author:** Hank. **Status:** Proposal for ChatGPT review → Codex ticket. Nothing implemented.
+- **Date:** 2026-11-23 (America/Chicago). **Author:** The Grok Bot assistant. **Status:** Proposal for ChatGPT review → Codex ticket. Nothing implemented.
 - **Design basis:** accepted [ADR 0002](../decisions/0002-social-core-shadow-mode.md); Stage A on `main` at `38f9278` ([howto](../howto/social-core-stage-a.md)).
 
 ## Shape (simplest reuse)
@@ -107,7 +107,7 @@ In `session()`, capture the time immediately before `look()`. Then log one line 
   - a missing or failed read sends no signal, so Stage A's 2.0 s expiry makes it unknown again (fail closed)
 - HA tokens are not scope-limited, so read-only is enforced by code and a static test, not by HA.
 
-### Change 3: one read-only entity check (Hank, when a lab machine is online)
+### Change 3: one read-only entity check (the Grok Bot assistant, when a lab machine is online)
 
 List the `media_player.*` and `assist_satellite.*` states once to confirm the satellite entity ID and that its state changes during a wake-word turn. Nothing is printed except entity IDs and states. Not done yet: my-windows-pc was offline during this assessment.
 

@@ -50,4 +50,4 @@ Physical motion tests are not part of Codex work unless Stacey has given explici
 
 - No secrets, tokens, keys, or Wi-Fi passwords in the branch, the pull request, or the chat.
 - No SSH, Home Assistant, or production access. Codex does not deploy, restart services, or push to `main`.
-- Deploys go only through Hank's scripts, run by Hank, dry-run first.
+- Deploys go only through the Grok Bot assistant's scripts, run by the Grok Bot assistant, dry-run first.

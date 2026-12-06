@@ -1,4 +1,4 @@
-"""Per-mode settings from the HA Robot dashboard (t236u, 2026-11-04).
+"""Per-mode settings from the HA Robot dashboard (2026-11-04).
 The sliders are test knobs. all_settings() reads the helpers once and clamps them to SPEC.
 Call it when a mode starts and keep the dict until that run ends. There is no cache and no refresh thread.
 If Home Assistant does not answer, the defaults are used. Wheel speeds stop at 255, the existing

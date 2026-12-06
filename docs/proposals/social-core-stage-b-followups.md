@@ -35,7 +35,7 @@ Status: proposal. Nothing here changes live behavior. Results: [trial 1](../tria
 
 ## Plan
 
-**Hank (docs, done in this PR):** this proposal, the trial 1 record, the updated trial procedure, and the CHANGELOG entry. Hank also runs the pre-flight checks for any future approved trial.
+**The Grok Bot assistant (docs, done in this PR):** this proposal, the trial 1 record, the updated trial procedure, and the CHANGELOG entry. The Grok Bot assistant also runs the pre-flight checks for any future approved trial.
 
 **Codex (offline PRs, no live behavior change):**
 1. `social_core/shadow_live.py`: SIGTERM/SIGHUP handler that ends like Ctrl-C and writes the summary. Tests only, observer-only.

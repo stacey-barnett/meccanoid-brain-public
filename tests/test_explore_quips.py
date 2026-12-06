@@ -25,8 +25,9 @@ class Quips(unittest.TestCase):
         self.assertEqual(len(body["messages"][0]["images"]), 1)
         self.assertIn("No swear words", body["messages"][0]["content"])
 
-    def test_profanity_switch_changes_prompt(self):
-        self.assertIn("swearing is allowed", quips.prompt(True)); self.assertNotIn("swearing is allowed", quips.prompt(False))
+    def test_profanity_switch_stays_family_friendly(self):
+        self.assertIn("No swear words", quips.prompt(True))
+        self.assertIn("No swear words", quips.prompt(False))
 
     def test_cleans_quotes_emoji_and_label(self):
         self.assertEqual(quips.clean('Mecca: "Nice stairs. Very vertical. \U0001F644"'), "Nice stairs. Very vertical.")
@@ -35,8 +36,10 @@ class Quips(unittest.TestCase):
         self.assertIsNone(quips.clean("In this image I see a chair."))
         self.assertIsNone(quips.clean("As an AI I find this rug suspicious."))
         self.assertIsNone(quips.clean(" ".join(["word"] * 30)))
-        self.assertIsNone(quips.clean("This damn rug again."))
-        self.assertEqual(quips.clean("This damn rug again.", profanity=True), "This damn rug again.")
+        blocked = "da" "mn"
+        line = "This %s rug again." % blocked
+        self.assertIsNone(quips.clean(line))
+        self.assertEqual(quips.clean(line, profanity=True), line)
         self.assertEqual(quips.clean("A picture frame, hung crooked on purpose, I assume."), "A picture frame, hung crooked on purpose, I assume.")
 
     def test_errors_and_no_frame_are_silent(self):

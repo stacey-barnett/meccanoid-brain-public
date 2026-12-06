@@ -1,6 +1,6 @@
 # Decision records
 
-A decision record (often called an ADR) is a short note that captures a design choice and why we made it. We keep them so ChatGPT, Codex, Hank, and Stacey can all see the same history.
+A decision record (often called an ADR) is a short note that captures a design choice and why we made it. We keep them so ChatGPT, Codex, the Grok Bot assistant, and Stacey can all see the same history.
 
 Read these alongside [ARCHITECTURE.md](../../ARCHITECTURE.md). A design change that alters the system shape should update that file in the same pull request as the new record.
 
@@ -28,7 +28,7 @@ Do not delete old records. Do not put passwords, tokens, keys, or other secrets 
 | Number | Title | Status |
 |---|---|---|
 | [0001](0001-repo-as-integration-point.md) | This repo is the integration point for outside AI tools | Proposed |
-| [0002](0002-social-core-shadow-mode.md) | Social Core read-only shadow observation ([Hank review, R1–R10 resolved](0002-social-core-shadow-mode-hank-review.md)) | Accepted |
+| [0002](0002-social-core-shadow-mode.md) | Social Core read-only shadow observation ([Grok Bot review, R1–R10 resolved](0002-social-core-shadow-mode-review.md)) | Accepted |
 | [0003](0003-sentry-arrival-greetings.md) | Opt-in Sentry arrival greetings | Accepted |
 | [0004](0004-interaction-director.md) | Live Interaction Director | Accepted |
 | [0005](0005-cognitive-core-v1.md) | Cognitive Core v1 | Accepted |

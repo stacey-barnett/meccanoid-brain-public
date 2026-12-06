@@ -1,4 +1,4 @@
-"""t236u: create per-mode settings helpers and one dashboard card per mode on robot-meccanoid. Rerunnable.
+"""create per-mode settings helpers and one dashboard card per mode on robot-meccanoid. Rerunnable.
 Backs up the live dashboard to $MECCANOID_CONFIG_DIR (default ~/meccanoid-brain-v2)/robot-dashboard.bak-<stamp>-settings.json first.
 Helpers mirror mac/settings.py SPEC (ranges = clamps; defaults = old behavior). Safety is not exposed."""
 import asyncio, json, os, sys, time

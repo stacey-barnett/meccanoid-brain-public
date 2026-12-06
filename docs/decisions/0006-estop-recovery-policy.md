@@ -2,7 +2,7 @@
 
 - **Date** — 2026-12-01 (America/Chicago)
 - **Status** — Proposed. Owner decision pending.
-- **Decider** — Stacey, with Hank reviewing
+- **Decider** — Stacey, with the Grok Bot assistant reviewing
 
 ## Context
 

@@ -20,7 +20,7 @@ What changed, and why, in a few lines.
   - [ ] Yes, listed here, and Stacey has given explicit per-change approval to merge or deploy:
 - [ ] Secrets scan is clean (no passwords, tokens, keys, or Wi-Fi passwords).
 - [ ] `CHANGELOG.md` and the matching `docs/` pages are updated, or this change does not need them.
-- [ ] Deploy plan (Hank's scripts only; Codex and ChatGPT do not deploy):
+- [ ] Deploy plan (the Grok Bot assistant's scripts only; Codex and ChatGPT do not deploy):
   - dry-run first: `scripts\win\deploy.ps1 --dry-run` or `scripts/mac/deploy.sh --dry-run`
   - then the real deploy, only if this change is approved to go live
   - rollback: `scripts/mac/deploy.sh rollback`, or restore the timestamped `.bak-…` files as in [rollback.md](docs/howto/rollback.md)

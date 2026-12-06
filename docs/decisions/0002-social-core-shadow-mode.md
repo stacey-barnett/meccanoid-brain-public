@@ -1,10 +1,10 @@
 # ADR 0002: Social Core read-only shadow observation
 
-- **Date:** 2026-11-23 (America/Chicago). Revised 2026-11-23 to resolve Hank's review R1–R10 with Stacey's decisions.
+- **Date:** 2026-11-23 (America/Chicago). Revised 2026-11-23 to resolve the Grok Bot assistant's review R1–R10 with Stacey's decisions.
 - **Status:** Accepted (2026-11-23, Stacey, after ChatGPT's independent review of `4fd8026`). Acceptance approves the design only; Stage A is a separate Codex ticket, and Stage B needs its own approval. Not approval to deploy.
-- **Deciders:** Stacey, with Hank (Grokbot) as primary integrator; ChatGPT proposes architecture
+- **Deciders:** Stacey, with the Grok Bot assistant as primary integrator; ChatGPT proposes architecture
 - **Dependencies:** Offline Social Core Phase 1, PR #58, merged to `main` as `8cb2520` (2026-11-23); not deployed; ADR 0001 collaboration workflow
-- **Review:** [Hank review and resolutions](0002-social-core-shadow-mode-hank-review.md)
+- **Review:** [Grok Bot review and resolutions](0002-social-core-shadow-mode-review.md)
 
 ## Context
 
@@ -47,7 +47,7 @@ Build Phase 2 as an **isolated, manually started, Mac-side read-only shadow eval
 | Flight watch | none (Pi) | **Unobserved** in Stage B |
 | Speaker playback / Assist listening | none (would need HA) | **Unknown** |
 
-Unobserved producers are recorded as `unknown`, never inferred. The Stage B comparison source for "what the robot actually tried to say" is `sentry.log` plus `brain_v2.log` turn markers only (R8). Pi logs may be copied manually by Hank **after** a run for Stage A fixtures; that is not a runtime input.
+Unobserved producers are recorded as `unknown`, never inferred. The Stage B comparison source for "what the robot actually tried to say" is `sentry.log` plus `brain_v2.log` turn markers only (R8). Pi logs may be copied manually by the Grok Bot assistant **after** a run for Stage A fixtures; that is not a runtime input.
 
 ### Mode sessions (R2)
 

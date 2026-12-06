@@ -1,4 +1,4 @@
-"""t338u: "Robot mic" and "Robot speaker" selectors plus a "Robot audio" card on robot-meccanoid. Rerunnable.
+""""Robot mic" and "Robot speaker" selectors plus a "Robot audio" card on robot-meccanoid. Rerunnable.
 Backs up the live dashboard to $MECCANOID_CONFIG_DIR/robot-dashboard.bak-<stamp>-audio.json first.
 The Pi service meccanoid-audio-select (pi/voice/audio_select.py) does the switching and posts
 sensor.meccanoid_robot_audio. A rerun keeps the current picks."""

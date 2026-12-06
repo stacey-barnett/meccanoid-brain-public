@@ -2,7 +2,7 @@
 
 - **Date** — 2026-11-24 (America/Chicago)
 - **Status** — Accepted (2026-11-24, Stacey; PR #72 merged as `e55ac35`)
-- **Deciders** — Stacey, with Hank reviewing
+- **Deciders** — Stacey, with the Grok Bot assistant reviewing
 
 ## Context
 
@@ -26,7 +26,7 @@ The offline Speech Director assumes a playback ID for attributed cancellation. T
 
 ## Follow-up
 
-After review and separate owner approval, Hank can run the standard my-windows-pc dry run and verify this change targets only Sentry. Deploy with the flag unset first. Set `SENTRY_SOCIAL_GREETINGS=1` in the Mac runtime’s `sentry.env` and restart Sentry only when activation is approved. To roll back the policy, set the flag to `0` and restart Sentry. Use the timestamped deploy backup if code rollback is needed. Any physical test requires its own authorization.
+After review and separate owner approval, the Grok Bot assistant can run the standard my-windows-pc dry run and verify this change targets only Sentry. Deploy with the flag unset first. Set `SENTRY_SOCIAL_GREETINGS=1` in the Mac runtime’s `sentry.env` and restart Sentry only when activation is approved. To roll back the policy, set the flag to `0` and restart Sentry. Use the timestamped deploy backup if code rollback is needed. Any physical test requires its own authorization.
 
 ## Links
 
