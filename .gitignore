@@ -1,0 +1,29 @@
+.venv*/
+__pycache__/
+*.env
+.env
+!.env.example
+*.bak*
+*.log
+*.err
+raw/
+models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+faces/
+face*/
+*encodings*
+*.pkl
+*.jpg
+*.jpeg
+*.png
+secrets.env
+
+# Local Cognitive Core data
+*.sqlite3
+*.sqlite3-*
+
+# Local spoken-name overrides (household names stay out of git)
+mac/call_names.json

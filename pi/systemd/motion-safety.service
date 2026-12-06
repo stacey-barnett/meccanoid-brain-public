@@ -1,0 +1,15 @@
+[Unit]
+Description=Meccanoid motion-safety (sole Nano owner, :8780 HTTP, :8781 UDP heartbeat)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/safety
+ExecStart=%h/meccanoid/.venv/bin/python %h/safety/safety.py
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:%h/safety/safety.log
+StandardError=append:%h/safety/safety.log
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

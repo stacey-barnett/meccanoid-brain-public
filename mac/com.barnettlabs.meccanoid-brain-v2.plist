@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.barnettlabs.meccanoid-brain-v2</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>-c</string><string>cd $HOME/meccanoid-brain-v2 &amp;&amp; exec .venv/bin/uvicorn brain_v2:app --host 0.0.0.0 --port 8775</string></array>
+  <key>WorkingDirectory</key><string>/Users/YOUR_USER/meccanoid-brain-v2</string>
+  <key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>ThrottleInterval</key><integer>5</integer>
+  <key>StandardOutPath</key><string>/Users/YOUR_USER/meccanoid-brain-v2/brain_v2.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOUR_USER/meccanoid-brain-v2/brain_v2.log</string>
+</dict></plist>

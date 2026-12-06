@@ -1,0 +1,27 @@
+language: "en"
+intents:
+  MeccanoidStop:
+    data:
+      - sentences:
+          - "mecca stop"
+          - "meccanoid stop"
+  MeccanoidCome:
+    data:
+      - sentences:
+          - "mecca come here"
+          - "meccanoid come here"
+  MeccanoidSpin:
+    data:
+      - sentences:
+          - "mecca spin"
+          - "meccanoid spin"
+  MeccanoidBack:
+    data:
+      - sentences:
+          - "mecca go back"
+          - "meccanoid go back"
+  MeccanoidExplore:
+    data:
+      - sentences:
+          - "mecca explore"
+          - "meccanoid explore"

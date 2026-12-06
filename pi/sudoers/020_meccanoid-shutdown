@@ -1,0 +1,4 @@
+# Meccanoid motion-safety: clean shutdown and reboot.
+# Install: sudo install -m 440 pi/sudoers/020_meccanoid-shutdown /etc/sudoers.d/020_meccanoid-shutdown
+# and `sudo visudo -cf /etc/sudoers.d/020_meccanoid-shutdown`.
+admin ALL=(root) NOPASSWD: /sbin/shutdown -h now, /usr/sbin/shutdown -h now, /sbin/shutdown -r now, /usr/sbin/shutdown -r now

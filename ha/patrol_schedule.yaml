@@ -1,0 +1,10 @@
+# Optional. Not installed by the setup script. To run patrol every evening,
+# paste this under automation: in configuration.yaml and reload automations.
+# It presses the same Patrol button (script.meccanoid_patrol).
+#
+# - alias: Meccanoid evening patrol
+#   trigger:
+#     - platform: time
+#       at: "21:00:00"
+#   action:
+#     - action: script.meccanoid_patrol

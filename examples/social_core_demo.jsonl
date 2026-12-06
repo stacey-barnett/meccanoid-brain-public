@@ -1,0 +1,18 @@
+{"at":0,"kind":"speaker","source":"speaker","id":"ready","state":"idle"}
+{"at":0,"kind":"mode","source":"mode","id":"explore","mode":"explore"}
+{"at":1,"kind":"obstacle","source":"explore","id":"chair-1","obstacle_id":"chair","confidence":0.94}
+{"at":2,"kind":"obstacle","source":"explore","id":"chair-2","obstacle_id":"chair","confidence":0.96}
+{"at":2.5,"kind":"listening","source":"assist","id":"mic-open","active":true}
+{"at":2.5,"kind":"conversation","source":"assist","id":"turn-start","active":true}
+{"at":3,"kind":"person_seen","source":"recognition","id":"alex-1","person_id":"alex","name":"Alex","confidence":0.96}
+{"at":3.5,"kind":"obstacle","source":"explore","id":"box-1","obstacle_id":"box","confidence":0.92}
+{"at":4,"kind":"listening","source":"assist","id":"mic-closed","active":false}
+{"at":4,"kind":"reply","source":"assist","id":"reply-1","text":"Sure, I'll keep you company."}
+{"at":6,"kind":"conversation","source":"assist","id":"turn-end","active":false}
+{"at":7,"kind":"mode","source":"mode","id":"idle","mode":"idle"}
+{"at":8,"kind":"person_left","source":"recognition","id":"alex-left","person_id":"alex"}
+{"at":14,"kind":"person_seen","source":"recognition","id":"alex-2","person_id":"alex","name":"Alex","confidence":0.98}
+{"at":15,"kind":"person_seen","source":"recognition","id":"alex-3","person_id":"alex","name":"Alex","confidence":0.98}
+{"at":16,"kind":"tick","source":"clock","id":"speech-finished"}
+{"at":31,"kind":"tick","source":"clock","id":"presence-expired"}
+{"at":75,"kind":"tick","source":"clock","id":"quiet-house"}

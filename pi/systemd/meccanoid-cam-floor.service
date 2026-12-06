@@ -1,0 +1,14 @@
+[Unit]
+Description=Meccanoid cam_server for the Dell chest cam (floor feed on :8771, camera only, no motion)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/meccanoid/body/vision
+Environment=CAM_ROLE=floor
+Environment=CAM_PORT=8771
+ExecStart=%h/meccanoid/.venv/bin/python cam_server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

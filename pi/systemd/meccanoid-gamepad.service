@@ -1,0 +1,16 @@
+[Unit]
+Description=Meccanoid Xbox gamepad drive (drives only via motion-safety /drive while mode=gamepad)
+After=motion-safety.service
+Wants=motion-safety.service
+
+[Service]
+WorkingDirectory=%h/safety
+ExecStart=%h/meccanoid/.venv/bin/python %h/safety/gamepad.py
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:%h/safety/gamepad.log
+StandardError=append:%h/safety/gamepad.log
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

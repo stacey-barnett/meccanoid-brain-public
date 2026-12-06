@@ -1,0 +1,71 @@
+# Voice driving for the Okay Computer local pipeline.
+# rest_command.meccanoid_stop posts /stop on the Pi (ready/idle, not ESTOP), which needs no token.
+# The Robot dashboard STOP buttons (script.meccanoid_stop and script.meccanoid_say_stop)
+# use this rest_command first, then tell the Mac brain with continue_on_error.
+# Merge this rest_command into configuration.yaml once (do not duplicate the key).
+# Copy the custom_sentences block to HA config/custom_sentences/en/meccanoid.yaml
+# and merge intent_script if you want "mecca stop" to skip the brain as well, then reload.
+# The other phrases also work if they reach the brain: it routes them before the model.
+
+# Replace meccy-pi.local with your Pi's host name or address.
+rest_command:
+  meccanoid_stop:
+    url: "http://meccy-pi.local:8780/stop"
+    method: post
+    timeout: 2
+
+intent_script:
+  MeccanoidStop:
+    speech:
+      text: "Stopped."
+    action:
+      - action: rest_command.meccanoid_stop
+  MeccanoidCome:
+    speech:
+      text: "Coming."
+    action:
+      - action: script.meccanoid_come
+  MeccanoidSpin:
+    speech:
+      text: "Spinning."
+    action:
+      - action: script.meccanoid_spin
+  MeccanoidBack:
+    speech:
+      text: "Backing up."
+    action:
+      - action: script.meccanoid_back
+  MeccanoidExplore:
+    speech:
+      text: "Exploring."
+    action:
+      - action: script.meccanoid_explore_say
+
+# custom_sentences/en/meccanoid.yaml
+# language: "en"
+# intents:
+#   MeccanoidStop:
+#     data:
+#       - sentences:
+#           - "mecca stop"
+#           - "meccanoid stop"
+#   MeccanoidCome:
+#     data:
+#       - sentences:
+#           - "mecca come here"
+#           - "meccanoid come here"
+#   MeccanoidSpin:
+#     data:
+#       - sentences:
+#           - "mecca spin"
+#           - "meccanoid spin"
+#   MeccanoidBack:
+#     data:
+#       - sentences:
+#           - "mecca go back"
+#           - "meccanoid go back"
+#   MeccanoidExplore:
+#     data:
+#       - sentences:
+#           - "mecca explore"
+#           - "meccanoid explore"

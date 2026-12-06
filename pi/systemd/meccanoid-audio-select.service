@@ -1,0 +1,13 @@
+[Unit]
+Description=Meccanoid robot mic/speaker selector (HA input_selects -> LVA audio devices, no motion)
+After=network-online.target pipewire.service wireplumber.service
+
+[Service]
+WorkingDirectory=%h/safety
+ExecStart=%h/meccanoid/.venv/bin/python %h/safety/audio_select.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

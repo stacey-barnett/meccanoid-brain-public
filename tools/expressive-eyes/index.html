@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A local fixture preview for Meccanoid's expressive eyes.">
+  <title>Meccanoid Eyes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="eyes.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="topline">
+      <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span><span>MECCANOID</span></div>
+      <span class="source"><i aria-hidden="true"></i> Local fixtures</span>
+    </header>
+    <section class="intro">
+      <h1>Expressive eyes</h1>
+      <p>Preview expressions and gaze from the Cognitive Core display contract.</p>
+    </section>
+    <div class="layout">
+      <section class="preview" aria-label="Eyes preview">
+        <div class="display">
+          <canvas id="eyes" aria-hidden="true"></canvas>
+          <span class="display-tag" id="activity-tag">IDLE</span>
+          <span class="display-hint" id="display-hint">Move the pointer here to direct gaze</span>
+        </div>
+        <footer class="preview-footer">
+          <div>
+            <div class="state-line"><span id="state-dot"></span><span id="expression-state" aria-live="polite">Neutral</span></div>
+            <div id="sample-state" role="status">Fixture sample is fresh</div>
+          </div>
+          <div class="preview-actions">
+            <button type="button" id="blink-now">Blink</button>
+            <button type="button" id="demo" class="primary" aria-pressed="false">Play demo</button>
+          </div>
+        </footer>
+      </section>
+      <aside class="controls" aria-label="Preview controls">
+        <div class="controls-head">
+          <h2>Controls</h2>
+          <button type="button" class="quiet" id="reset">Reset</button>
+        </div>
+        <fieldset>
+          <legend>Expression</legend>
+          <div class="expression-options" id="expressions"></div>
+        </fieldset>
+        <label class="select-row" for="activity">
+          <span>Activity</span>
+          <select id="activity">
+            <option value="idle">Idle</option><option value="attending">Attending</option>
+            <option value="listening">Listening</option><option value="speaking">Speaking</option>
+            <option value="thinking">Thinking</option><option value="exploring">Exploring</option>
+            <option value="recovering">Recovering</option>
+          </select>
+        </label>
+        <label class="range-row" for="intensity">
+          <span>Intensity <output id="intensity-value" for="intensity">0.65</output></span>
+          <input id="intensity" type="range" min="0" max="1" step="0.01" value="0.65">
+        </label>
+        <div class="gaze-controls">
+          <label class="range-row" for="gaze-x"><span>Gaze X <output id="x-value" for="gaze-x">0.50</output></span><input id="gaze-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+          <label class="range-row" for="gaze-y"><span>Gaze Y <output id="y-value" for="gaze-y">0.50</output></span><input id="gaze-y" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+        </div>
+        <div class="utility">
+          <label for="auto-blink"><input id="auto-blink" type="checkbox" checked> Auto blink</label>
+          <button type="button" class="quiet" id="expire">Expire fixture</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

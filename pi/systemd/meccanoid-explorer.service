@@ -1,0 +1,16 @@
+[Unit]
+Description=Meccanoid v2 explore behavior (drives only via motion-safety /drive while mode=explore)
+After=motion-safety.service
+Wants=motion-safety.service
+
+[Service]
+WorkingDirectory=%h/safety
+ExecStart=%h/meccanoid/.venv/bin/python %h/safety/explorer.py
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:%h/safety/explorer.log
+StandardError=append:%h/safety/explorer.log
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

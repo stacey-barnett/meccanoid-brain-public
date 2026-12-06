@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>com.barnettlabs.meccanoid-depth</string>
+<key>ProgramArguments</key><array><string>/Users/YOUR_USER/meccanoid-brain-v2/.venv-depth/bin/python</string><string>/Users/YOUR_USER/meccanoid-brain-v2/depth_steer.py</string></array>
+<key>WorkingDirectory</key><string>/Users/YOUR_USER/meccanoid-brain-v2</string>
+<key>EnvironmentVariables</key><dict><key>PYTORCH_ENABLE_MPS_FALLBACK</key><string>1</string><key>HF_HUB_DISABLE_TELEMETRY</key><string>1</string></dict>
+<key>RunAtLoad</key><true/><key>KeepAlive</key><true/>
+<key>StandardOutPath</key><string>/Users/YOUR_USER/meccanoid-brain-v2/depth.log</string>
+<key>StandardErrorPath</key><string>/Users/YOUR_USER/meccanoid-brain-v2/depth.log</string>
+</dict></plist>

@@ -1,0 +1,15 @@
+[Unit]
+Description=Meccanoid flight watch (announces nearby planes from the local ADS-B receiver; speech only, no motion)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/safety
+ExecStart=%h/meccanoid/.venv/bin/python %h/safety/flight_watch.py
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:%h/safety/flight_watch.log
+StandardError=append:%h/safety/flight_watch.log
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

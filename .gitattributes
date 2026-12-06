@@ -1,0 +1,5 @@
+# Keep payloads and tests LF on every checkout, including my-windows-pc.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
